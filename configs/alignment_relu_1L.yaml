@@ -1,0 +1,68 @@
+name: alignment_relu_1L
+description: 'Produces Figures 6 and 7: the alignment of grad S with -grad L, and
+  the Rayleigh alignment of the gradient.'
+seed: 1
+device: auto
+dtype: float32
+verbose: true
+log_every: 25
+data:
+  root: ./data
+  n_train: 5000
+  n_test: 0
+  shuffle_subset: false
+  download: true
+  input_dim: 784
+  n_classes: 10
+model:
+  hidden_sizes:
+  - 128
+  activation: relu
+  bias: true
+  input_dim: null
+  output_dim: null
+optim:
+  learning_rates:
+  - 0.4
+  - 0.3
+  - 0.25
+  iterations: 40000
+measure:
+  every: 20
+  sharpness: true
+  sharpness_iters: 20
+  eigenvector_iters: 50
+  sharpness_tol: 0.0
+  eigenvector_tol: 0.0
+  grad_sharpness: true
+  grad_sharpness_norm: true
+  alignment: true
+  alignment_normalisation: norm
+  rayleigh: true
+  train_loss: true
+  train_accuracy: false
+  test_loss: false
+  test_accuracy: false
+  accuracy_rule: nearest_one
+  segment_sharpness: false
+  segment_points: 11
+  segment_endpoints: step
+  store_iterates: false
+  iterate_every: 20
+  store_eigenvector: false
+output:
+  root: results
+  run_name: null
+  save_history: true
+  save_config: true
+  save_iterates: false
+  figures:
+  - sharpness
+  - alignment
+  figure_format: png
+  dpi: 150
+  show: false
+  mark_eos: true
+  eos_tolerance: 0.005
+  eos_persistence: 1
+  eos_annotate: false
